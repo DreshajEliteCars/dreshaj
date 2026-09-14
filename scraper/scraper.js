@@ -453,7 +453,15 @@ const TARGET_MAKES = [
       // Encar's ModelGroup facet uses a hyphen ("C-클래스", not "C클래스").
       // The un-hyphenated form silently matches zero listings — verified
       // against the live API on 2026-08-19.
-      { queryModelGroup: 'C-클래스', yearFrom: 2016, yearTo: 2019 },
+      // Widened (2026-09-14): yearTo 2019 was fixed, missing 318 real
+      // 2020+ listings (761 available 2016-2027 vs 443 in the old
+      // window). yearTo: null tracks the dynamic MAX_YEAR_MM bound like
+      // A6/Q5/CC/Jetta already do, instead of drifting stale. yearFrom
+      // kept at 2016 (not widened to null) — only ~58 more 2015
+      // listings, not worth the extra scope. Cap raised to match — 761
+      // available is far past the shared 300 default (same gap
+      // E-Class/A6/3-Series already had).
+      { queryModelGroup: 'C-클래스', yearFrom: 2016, yearTo: null, topupCap: 1100 },
       // Raised cap (2026-08-23): live check showed 1,093 available vs. the
       // shared 300 default — this alone leaves ~793 listings unclaimed.
       { queryModelGroup: 'E-클래스', yearFrom: 2016, yearTo: 2019, topupCap: 1100 },
