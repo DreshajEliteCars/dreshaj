@@ -113,6 +113,7 @@ jobs:
   # successful sync of the UTC day posts immediately; the daily idempotency
   # guard makes later syncs safe no-ops.
   instagram-post:
+    if: ${{ false }} # Instagram auto-posting disabled at owner request.
     name: Post synced cars to Instagram
     needs: sync
     uses: ./.github/workflows/instagram-post.yml
