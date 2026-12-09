@@ -6,7 +6,7 @@ import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { useLanguage } from "../../context/LanguageContext";
-import { warrantyRows, plusPrices } from "./warranty";
+import { warrantyRows, plusPrices } from "../../lib/warranty";
 import styles from "./page.module.css";
 
 export default function GarancioniPage() {
@@ -48,7 +48,7 @@ export default function GarancioniPage() {
             <div className={styles.tableWrapper}>
               <table className={styles.table}>
                 <thead><tr><th scope="col">{sq ? "Vlera e automjetit" : "Vehicle value"}</th><th scope="col">{sq ? "Çmimi i garancisë" : "Warranty price"}</th></tr></thead>
-                <tbody>{plusPrices.map(([albanian, english, price]) => <tr key={english}><th scope="row" className={styles.pointName}>{sq ? albanian : english}</th><td className={styles.price}>{price}</td></tr>)}</tbody>
+                <tbody>{plusPrices.map(([albanian, english, price]) => <tr key={english}><th scope="row" className={styles.pointName}>{sq ? albanian : english}</th><td className={styles.price}>{price.toLocaleString("de-DE")} €</td></tr>)}</tbody>
               </table>
             </div>
             <aside className={styles.ultraCard}>
