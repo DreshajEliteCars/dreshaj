@@ -4,13 +4,13 @@ import Link from "next/link";
 import { useLanguage } from "../context/LanguageContext";
 import styles from "./WarrantyPlans.module.css";
 
-export default function WarrantyPlans({ carId }: { carId: string }) {
+export default function WarrantyPlans({ carId, protectPlusPrice }: { carId: string; protectPlusPrice?: number | null }) {
   const { language } = useLanguage();
   const sq = language === "sq";
   const href = `/garancioni?from=${encodeURIComponent(carId)}`;
   const plans = [
     { name: "Basic", duration: sq ? "30 ditë ose 1.000 km" : "30 days or 1,000 km", price: sq ? "Detajet" : "Details", featured: false, hash: "coverage-title" },
-    { name: "Protect Plus", duration: sq ? "12 muaj · 10.000 km" : "12 months · 10,000 km", price: sq ? "Na kontaktoni" : "Contact us", featured: true, hash: "warranty-contact" },
+    { name: "Protect Plus", duration: sq ? "12 muaj · 10.000 km" : "12 months · 10,000 km", price: protectPlusPrice != null ? `+ €${protectPlusPrice.toLocaleString("en-US")}` : (sq ? "Na kontaktoni" : "Contact us"), featured: true, hash: "warranty-contact" },
     { name: "Protect Ultra", duration: sq ? "6 muaj · Pa kufizim km*" : "6 months · Unlimited km*", price: sq ? "Na kontaktoni" : "Contact us", featured: false, hash: "warranty-contact" },
   ];
   return (
@@ -28,7 +28,9 @@ export default function WarrantyPlans({ carId }: { carId: string }) {
           <span className={styles.planPrice}>{plan.price}<span aria-hidden="true"> ↗</span></span>
         </Link>)}
       </div>
-      <p className={styles.note}>{sq ? "Na kontaktoni për çmimet e paketave. Mbulimi sipas kushteve të garancisë." : "Contact us for package pricing. Coverage is subject to warranty terms."}</p>
+      <p className={styles.note}>{protectPlusPrice != null
+        ? (sq ? "Garancia tarifohet veçmas çmimit të automjetit. Mbulimi sipas kushteve të garancisë." : "Warranty is charged separately from the vehicle price. Coverage is subject to warranty terms.")
+        : (sq ? "Na kontaktoni për çmimet e paketave. Mbulimi sipas kushteve të garancisë." : "Contact us for package pricing. Coverage is subject to warranty terms.")}</p>
     </section>
   );
 }

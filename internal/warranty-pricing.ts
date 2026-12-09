@@ -1,6 +1,6 @@
-// Internal reference only. Do not import into public website code.
+// Server-side pricing reference. Never import into client components.
 // Bands include their lower bound; €70,000 stays in the final bounded band.
-// Both the comparison page and vehicle cards read this price list.
+// The vehicle API returns only an eligible car's individual quote.
 export const plusPrices: [string, string, number, number][] = [
   ["Nën 10.000 €", "Under €10,000", 300, 10000],
   ["10.000 € – 15.000 €", "€10,000 – €15,000", 350, 15000],
@@ -18,4 +18,9 @@ export const plusPrices: [string, string, number, number][] = [
 export function getProtectPlusPrice(vehicleValue: number | null): number | null {
   if (vehicleValue == null || !Number.isFinite(vehicleValue) || vehicleValue <= 0) return null;
   return plusPrices.find(([, , , upper]) => vehicleValue < upper || (upper === 70000 && vehicleValue === upper))?.[2] ?? null;
+}
+
+export function getProtectPlusQuote(vehicleValue: number | null, mileageKm: number | null): number | null {
+  if (mileageKm == null || !Number.isFinite(mileageKm) || mileageKm < 0 || mileageKm >= 140000) return null;
+  return getProtectPlusPrice(vehicleValue);
 }
