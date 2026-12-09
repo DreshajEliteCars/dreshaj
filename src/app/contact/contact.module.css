@@ -2,7 +2,7 @@
   max-width: 1000px;
   margin: 0 auto;
   padding: 48px 24px 80px;
-  zoom: 0.8;
+  zoom: 1;
 }
 
 .backLink {
@@ -11,7 +11,7 @@
   gap: 6px;
   background: none;
   border: none;
-  color: var(--color-primary-default);
+  color: var(--color-text-and-icon-link);
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
@@ -25,13 +25,13 @@
 .pageTitle {
   font-size: 28px;
   font-weight: 700;
-  color: #1a232f;
+  color: var(--color-text-primary);
   margin-bottom: 8px;
 }
 
 .pageSubtitle {
   font-size: 15px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   margin-bottom: 40px;
 }
 
@@ -43,8 +43,8 @@
 }
 
 .infoCard {
-  background: #fff;
-  border: 1px solid #e1e5e8;
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 32px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -53,7 +53,7 @@
 .cardTitle {
   font-size: 20px;
   font-weight: 600;
-  color: #1a232f;
+  color: var(--color-text-primary);
   margin-bottom: 24px;
 }
 
@@ -68,11 +68,11 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: #f7f8f9;
+  background: var(--color-surface-default);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-primary-default);
+  color: var(--color-text-and-icon-link);
   flex-shrink: 0;
 }
 
@@ -86,19 +86,19 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   margin-bottom: 4px;
 }
 
 .methodValue {
   font-size: 16px;
-  color: #1a232f;
+  color: var(--color-text-primary);
   font-weight: 500;
   text-decoration: none;
 }
 
 a.methodValue:hover {
-  color: var(--color-primary-default);
+  color: var(--color-text-and-icon-link);
   text-decoration: underline;
 }
 
@@ -123,8 +123,8 @@ a.methodValue:hover {
 }
 
 .mapCard {
-  background: #fff;
-  border: 1px solid #e1e5e8;
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);

@@ -2,7 +2,7 @@
   max-width: 860px;
   margin: 0 auto;
   padding: 48px 24px 80px;
-  zoom: 0.8;
+  zoom: 1;
 }
 
 .backLink {
@@ -11,7 +11,7 @@
   gap: 6px;
   background: none;
   border: none;
-  color: var(--color-primary-default);
+  color: var(--color-text-and-icon-link);
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
@@ -25,22 +25,22 @@
 .pageTitle {
   font-size: 28px;
   font-weight: 700;
-  color: #1a232f;
+  color: var(--color-text-primary);
   margin-bottom: 8px;
 }
 
 .pageSubtitle {
   font-size: 15px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   margin-bottom: 40px;
 }
 
 /* ---- Table ---- */
 .tableWrapper {
-  border: 1px solid #e1e5e8;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  overflow: hidden;
-  background: #fff;
+  overflow-x: auto;
+  background: var(--color-surface-default);
 }
 
 .table {
@@ -49,8 +49,8 @@
 }
 
 .table thead tr {
-  background: #f7f8f9;
-  border-bottom: 2px solid #e1e5e8;
+  background: var(--color-surface-default);
+  border-bottom: 2px solid var(--color-border);
 }
 
 .table th {
@@ -60,15 +60,15 @@
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #6b7280;
+  color: var(--color-text-secondary);
 }
 
 .table td {
   padding: 18px 20px;
   font-size: 14px;
-  color: #374151;
+  color: var(--color-text-primary);
   vertical-align: top;
-  border-bottom: 1px solid #f0f2f4;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .table tbody tr:last-child td {
@@ -76,12 +76,12 @@
 }
 
 .table tbody tr:hover {
-  background: #fafbfc;
+  background: var(--color-surface-default);
 }
 
 .pointName {
   font-weight: 600;
-  color: #1a232f;
+  color: var(--color-text-primary);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -90,7 +90,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #16a34a;
+  color: #70d29a;
   font-weight: 600;
   font-size: 14px;
   white-space: nowrap;
@@ -100,7 +100,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #dc2626;
+  color: #ff9790;
   font-weight: 600;
   font-size: 14px;
   white-space: nowrap;
@@ -109,7 +109,7 @@
 .footnote {
   margin-top: 20px;
   font-size: 13px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   font-style: italic;
   line-height: 1.6;
 }

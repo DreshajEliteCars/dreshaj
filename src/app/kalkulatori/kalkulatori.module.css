@@ -92,7 +92,7 @@
 /* CALCULATOR PAGE           */
 /* ========================= */
 .calcPage {
-  background: #f7f9fa;
+  background: var(--color-canvas-default);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -108,21 +108,22 @@
 .pageTitle {
   font-size: 32px;
   font-weight: 800;
-  color: #111;
+  color: var(--color-text-primary);
   margin-bottom: 8px;
   letter-spacing: -0.5px;
 }
 
 .pageDescription {
   font-size: 15px;
-  color: #555;
+  color: var(--color-text-secondary);
   line-height: 1.5;
   max-width: 700px;
   margin-bottom: 32px;
 }
 
 .card {
-  background: #fff;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-default);
   border-radius: 12px;
   padding: 24px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
@@ -132,7 +133,7 @@
 .cardTitle {
   font-size: 18px;
   font-weight: 700;
-  color: #111;
+  color: var(--color-text-primary);
   margin-bottom: 24px;
   display: flex;
   align-items: center;
@@ -154,7 +155,7 @@
 
 .inputLabel {
   font-size: 13px;
-  color: #555;
+  color: var(--color-text-secondary);
   margin-bottom: 8px;
   display: flex;
   align-items: center;
@@ -163,18 +164,18 @@
 
 .inputField, .selectField {
   height: 44px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 0 12px;
   font-size: 15px;
-  color: #333;
+  color: var(--color-text-primary);
   outline: none;
   transition: border-color 0.2s;
-  background: #fff;
+  background: var(--color-surface-default);
 }
 
 .inputField:focus, .selectField:focus {
-  border-color: #000;
+  border-color: var(--color-text-and-icon-link);
 }
 
 .checkboxGroup {
@@ -182,7 +183,7 @@
   align-items: center;
   gap: 8px;
   font-size: 14px;
-  color: #555;
+  color: var(--color-text-secondary);
   cursor: pointer;
 }
 
@@ -197,9 +198,9 @@
   display: flex;
   justify-content: space-between;
   padding: 16px 0;
-  border-bottom: 1px dashed #eee;
+  border-bottom: 1px dashed var(--color-border);
   font-size: 14px;
-  color: #555;
+  color: var(--color-text-secondary);
 }
 
 .summaryRow:last-child {
@@ -208,19 +209,19 @@
 
 .summaryRow.boldRow {
   font-weight: 700;
-  color: #111;
+  color: var(--color-text-primary);
 }
 
 .summaryRow.blueRow {
   font-weight: 700;
-  color: #0056b3;
+  color: var(--color-text-and-icon-link);
 }
 
 .summaryRow.totalRow {
   font-size: 18px;
   font-weight: 800;
-  color: #111;
-  border-top: 2px solid #f0f0f0;
+  color: var(--color-text-primary);
+  border-top: 2px solid var(--color-border);
   border-bottom: none;
   padding-top: 20px;
   margin-top: 8px;
@@ -230,7 +231,7 @@
 /* FOOTER                     */
 /* ========================= */
 .footer {
-  background-color: #fff;
+  background-color: var(--color-surface-default);
   border-top: 1px solid var(--color-stroke-divider);
 }
 
@@ -255,7 +256,7 @@
 .footerLogoTitle {
   font-size: 18px;
   font-weight: 700;
-  color: #111;
+  color: var(--color-text-primary);
   line-height: 1.2;
   margin-bottom: 8px;
 }
@@ -263,13 +264,13 @@
 .footerColTitle {
   font-size: 16px;
   font-weight: 700;
-  color: #111;
+  color: var(--color-text-primary);
   margin-bottom: 16px;
 }
 
 .footerText {
   font-size: 14px;
-  color: #666;
+  color: var(--color-text-secondary);
   line-height: 1.5;
   margin: 0;
 }
@@ -284,14 +285,14 @@
 }
 
 .footerLinks li a {
-  color: #666;
+  color: var(--color-text-secondary);
   font-size: 14px;
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .footerLinks li a:hover {
-  color: #111;
+  color: var(--color-text-primary);
   text-decoration: underline;
 }
 
@@ -302,7 +303,7 @@
 }
 
 .footerSocials a {
-  color: #666;
+  color: var(--color-text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -310,14 +311,14 @@
 }
 
 .footerSocials a:hover {
-  color: #111;
+  color: var(--color-text-primary);
 }
 
 .footerBottom {
   padding: 24px 0;
   border-top: 1px solid var(--color-stroke-divider);
   font-size: 13px;
-  color: #888;
+  color: var(--color-text-secondary);
   text-align: center;
 }
 
