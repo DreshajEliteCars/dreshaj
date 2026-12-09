@@ -1,20 +1,20 @@
 /* MOST WANTED */
 .mostWantedSection { padding-bottom: 48px; }
-.mostWantedTitle { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 16px; position: relative; display: inline-block; }
+.mostWantedTitle { font-size: 22px; font-weight: 700; color: var(--home-heading, #1a1a1a); margin-bottom: 16px; position: relative; display: inline-block; }
 .mostWantedTitle::after { content: ''; display: block; width: 40px; height: 3px; background: var(--color-primary-default); border-radius: 2px; margin-top: 6px; }
 .mostWantedGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.listingCard { background: var(--color-surface-default); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 2px 8px rgba(0,0,0,0.04); cursor: pointer; transition: box-shadow 0.25s ease, transform 0.25s ease; border: 1px solid rgba(0,0,0,0.06); }
+.listingCard { background: var(--home-surface, var(--color-surface-default)); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 2px 8px rgba(0,0,0,0.04); cursor: pointer; transition: box-shadow 0.25s ease, transform 0.25s ease; border: 1px solid var(--home-border, rgba(0,0,0,0.06)); }
 .listingCard:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.14); transform: translateY(-4px); }
-.listingImage { width: 100%; height: 150px; overflow: hidden; position: relative; }
+.listingImage { width: 100%; height: var(--home-image-height, 150px); aspect-ratio: var(--home-image-ratio, auto); overflow: hidden; position: relative; }
 .listingImage img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
 .listingCard:hover .listingImage img { transform: scale(1.04); }
 .listingBadge { position: absolute; top: 12px; left: 12px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(4px); color: var(--color-primary-default, #0d6efd); font-size: 11px; padding: 6px 10px; border-radius: 20px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0,0,0,0.12); display: flex; align-items: center; gap: 4px; z-index: 2; }
 .listingBody { padding: 12px 14px 14px; }
-.listingTitle { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.listingDetails { font-size: 11px; color: #888; margin-bottom: 8px; line-height: 1.4; }
-.listingPrice { font-size: 16px; font-weight: 700; color: #1a1a1a; }
+.listingTitle { font-size: var(--home-card-title-size, 13px); font-weight: 600; color: var(--home-heading, #1a1a1a); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.listingDetails { font-size: 11px; color: var(--home-muted, #888); margin-bottom: 8px; line-height: 1.4; }
+.listingPrice { font-size: 16px; font-weight: 700; color: var(--home-heading, #1a1a1a); }
 .priceContainer { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 4px; }
-.listingBadgeInline { background: #eff6ff; color: var(--color-primary-default, #0d6efd); font-size: 10px; padding: 4px 6px; border-radius: 4px; font-weight: 700; letter-spacing: 0.2px; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.listingBadgeInline { background: var(--home-badge-bg, #eff6ff); color: var(--home-badge-text, var(--color-primary-default, #0d6efd)); font-size: 10px; padding: 4px 6px; border-radius: 4px; font-weight: 700; letter-spacing: 0.2px; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 
 @media (max-width: 860px) {
   .mostWantedGrid { grid-template-columns: repeat(2, 1fr); }
