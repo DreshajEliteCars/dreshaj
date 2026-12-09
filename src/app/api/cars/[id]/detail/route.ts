@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getServerSupabase } from "../../../../../lib/supabaseServer";
+import { getProtectPlusQuote } from "../../../../../../internal/warranty-pricing";
 
 /**
  * GET /api/cars/[id]/detail — Single car proxy
@@ -68,8 +69,22 @@ export async function GET(
     return NextResponse.json({ car: null }, { status: 404 });
   }
 
+  const car = data as { price_eur: number | null; mileage_km: number | null };
+  let protectPlusPrice: number | null = null;
+  // Keep the full tariff server-side; expose a quote only for eligible cars.
+  if (getProtectPlusQuote(car.price_eur, car.mileage_km) != null) {
+    const { data: settings } = await supabase
+      .from("app_settings")
+      .select("ship_price_eur")
+      .eq("id", 1)
+      .maybeSingle();
+    const shipping = typeof settings?.ship_price_eur === "number" && Number.isFinite(settings.ship_price_eur)
+      ? settings.ship_price_eur : 1300;
+    protectPlusPrice = getProtectPlusQuote(car.price_eur! + shipping, car.mileage_km);
+  }
+
   return NextResponse.json(
-    { car: data },
+    { car: { ...car, protect_plus_price_eur: protectPlusPrice } },
     { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120" } }
   );
 }

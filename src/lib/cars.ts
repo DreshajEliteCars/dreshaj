@@ -38,6 +38,8 @@ export type Car = {
   transmission: string | null;           // Manual | Automatik | null
 
   price_eur: number | null;
+  /** Individual server-calculated warranty quote; absent on search results. */
+  protect_plus_price_eur?: number | null;
   mileage_km: number | null;
   power_kw: number | null;
   power_hp: number | null;

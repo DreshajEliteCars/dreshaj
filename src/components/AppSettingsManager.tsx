@@ -79,8 +79,8 @@ export default function AppSettingsManager() {
   return (
     <section
       style={{
-        background: "white",
-        border: "1px solid #e5e7eb",
+        background: "var(--color-surface-default)",
+        border: "1px solid var(--color-border)",
         borderRadius: 12,
         padding: 24,
         marginBottom: 32,
@@ -93,7 +93,7 @@ export default function AppSettingsManager() {
         style={{
           margin: 0,
           marginBottom: 20,
-          color: "#6b7280",
+          color: "var(--color-text-secondary)",
           fontSize: 14,
         }}
       >
@@ -124,7 +124,7 @@ export default function AppSettingsManager() {
               maxWidth: 320,
             }}
           >
-            <span style={{ color: "#6b7280", fontSize: 18 }}>€</span>
+            <span style={{ color: "var(--color-text-secondary)", fontSize: 18 }}>€</span>
             <input
               type="number"
               min={0}
@@ -136,7 +136,7 @@ export default function AppSettingsManager() {
               style={{
                 flex: 1,
                 padding: "10px 12px",
-                border: "1px solid #d1d5db",
+                border: "1px solid var(--color-border)",
                 borderRadius: 6,
                 fontSize: 16,
                 fontWeight: 500,
@@ -163,7 +163,7 @@ export default function AppSettingsManager() {
             {saving ? "Duke ruajtur…" : "Ruaj"}
           </button>
           {shipPrice != null && (
-            <span style={{ color: "#6b7280", fontSize: 13 }}>
+            <span style={{ color: "var(--color-text-secondary)", fontSize: 13 }}>
               Aktualisht: € {shipPrice.toLocaleString("en-US")}
             </span>
           )}

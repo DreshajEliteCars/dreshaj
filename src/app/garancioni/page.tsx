@@ -2,155 +2,80 @@
 
 import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { useLanguage } from "../../context/LanguageContext";
+import { warrantyRows } from "../../lib/warranty";
 import styles from "./page.module.css";
-
-const WARRANTY_ROWS: {
-  point: { sq: string; en: string };
-  desc: { sq: string; en: string };
-  covered: boolean;
-}[] = [
-  {
-    point: { sq: "Dorëzimi i veturës", en: "Vehicle Delivery" },
-    desc: {
-      sq: "Dorëzimi i veturës sipas numrit të shasisë të prezantuar gjatë inspektimit.",
-      en: "Vehicle delivery according to the chassis number presented during inspection.",
-    },
-    covered: true,
-  },
-  {
-    point: { sq: "Kilometrat", en: "Mileage" },
-    desc: { sq: "Të garantuara", en: "Guaranteed" },
-    covered: true,
-  },
-  {
-    point: { sq: "Motori", en: "Engine" },
-    desc: { sq: "Pjesët e brendshme jo-harxhuese", en: "Non-consumable internal parts" },
-    covered: true,
-  },
-  {
-    point: { sq: "Ndërruesi i shpejtësive (Transmisioni)", en: "Gearbox (Transmission)" },
-    desc: { sq: "Pjesët e brendshme jo-harxhuese", en: "Non-consumable internal parts" },
-    covered: true,
-  },
-  {
-    point: { sq: "Dëmtime gjatë transportit", en: "Damage During Transport" },
-    desc: {
-      sq: "Dritat, xhamat, dyert, panelet, parakolpët dhe prapakolpët",
-      en: "Lights, glass, doors, panels, front and rear bumpers",
-    },
-    covered: true,
-  },
-  {
-    point: { sq: "Veturat nuk janë të fundosura në ujë", en: "Not Water-Submerged" },
-    desc: { sq: "I/e garantuar", en: "Guaranteed" },
-    covered: true,
-  },
-  {
-    point: { sq: "Siguri dokumentacioni dhe pronësia", en: "Documentation & Ownership Security" },
-    desc: {
-      sq: "Dokumentacion original, vetura nuk është e vjedhur; mbrojtje nga falsifikime dokumentesh",
-      en: "Original documentation, vehicle is not stolen; protection against document forgery",
-    },
-    covered: true,
-  },
-  {
-    point: { sq: "Çelësi primar", en: "Primary Key" },
-    desc: {
-      sq: "Në rast mungese të çelësit primar, kompania rimburson koston e çelësit të ri",
-      en: "In case of missing primary key, the company reimburses the cost of a new key",
-    },
-    covered: true,
-  },
-  {
-    point: { sq: "Përjashtimet", en: "Exclusions" },
-    desc: {
-      sq: "Aksesorët, çelësi i dytë, tepihët, goma rezervë, dhe gjëra tjera lëvizëse",
-      en: "Accessories, second key, floor mats, spare tire, and other moveable items",
-    },
-    covered: false,
-  },
-  {
-    point: { sq: "Kohëzgjatja e kompensimit", en: "Compensation Timeline" },
-    desc: {
-      sq: "Kompensimi kryhet brenda 14 ditëve pune nga pranimi i kërkesës me shkrim (apo në formë elektronike)",
-      en: "Compensation is processed within 14 business days of receiving a written (or electronic) request",
-    },
-    covered: true,
-  },
-];
 
 export default function GarancioniPage() {
   const { language } = useLanguage();
   const sq = language === "sq";
-
+  const plans = [
+    { name: "Basic", description: sq ? "Siguri në kilometrat e parë." : "Confidence for your first journeys.", features: sq ? ["Motor dhe kambio: pjesë jo-konsumuese", "Mbrojtje nga dëmtimet gjatë transportit", "Çelësi primar i automjetit"] : ["Engine and gearbox: non-consumable parts", "Protection against transport damage", "Primary vehicle key"] },
+    { name: "Protect Plus", description: sq ? "Më shumë mbrojtje, për më gjatë." : "More protection, for longer.", features: sq ? ["Motor dhe kambio: pjesë jo-konsumuese", "Turbinë, diferencial, ECU dhe reduktor", "Dëmtimet gjatë transportit dhe çelësi primar"] : ["Engine and gearbox: non-consumable parts", "Turbo, differential, ECU and reduction gear", "Transport damage and primary vehicle key"] },
+    { name: "Protect Ultra", description: sq ? "Mbulimi ynë më i plotë." : "Our most comprehensive coverage.", features: sq ? ["Pjesë konsumuese dhe jo-konsumuese*", "Sistemet mekanike, elektrike dhe të ftohjes", "Transport, doganim dhe regjistrim nga ne"] : ["Consumable and non-consumable parts*", "Mechanical, electrical and cooling systems", "Transport, customs clearance and registration by us"] },
+  ];
   return (
     <>
       <Header />
-      <div className={styles.pageWrapper}>
-        {/* useSearchParams must live inside a Suspense boundary in the App Router. */}
-        <Suspense fallback={null}>
-          <BackLink />
-        </Suspense>
-        <h1 className={styles.pageTitle}>
-          {sq ? "Garancioni i Kompanisë" : "Company Warranty"}
-        </h1>
+      <main className={styles.pageWrapper}>
+        <Suspense fallback={null}><BackLink /></Suspense>
+        <h1 className={styles.pageTitle}>{sq ? "Garancia & mbrojtja e automjeteve" : "Vehicle warranty & protection"}</h1>
         <p className={styles.pageSubtitle}>
-          {sq
-            ? "Tabela e mëposhtme paraqet pikat kryesore të mbulimit të garancisë së ofruar nga Dreshaj Elite Cars."
-            : "The table below outlines the key coverage points of the warranty provided by Dreshaj Elite Cars."}
+          {sq ? "Bleni me siguri të plotë. Çdo automjet në autosallonin tonë kalon nëpër kontrolle të detajuara teknike përpara dorëzimit. Për t’ju ofruar qetësi maksimale në çdo kilometër, ne ofrojmë tri paketa fleksibile garancie të përshtatura sipas nevojave tuaja." : "Buy with complete confidence. Every vehicle in our showroom undergoes detailed technical checks before delivery. For peace of mind on every journey, we offer three flexible warranty packages tailored to your needs."}
         </p>
-
-        <div className={styles.tableWrapper}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>{sq ? "Pika e Garancionit" : "Warranty Point"}</th>
-                <th>{sq ? "Përshkrimi" : "Description"}</th>
-                <th>{sq ? "Mbulueshmëria" : "Coverage"}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {WARRANTY_ROWS.map((row, i) => (
-                <tr key={i}>
-                  <td>
-                    <span className={styles.pointName}>
-                      {sq ? row.point.sq : row.point.en}
-                    </span>
-                  </td>
-                  <td>{sq ? row.desc.sq : row.desc.en}</td>
-                  <td>
-                    {row.covered ? (
-                      <span className={styles.covered}>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                        {sq ? "Mbulohet" : "Covered"}
-                      </span>
-                    ) : (
-                      <span className={styles.notCovered}>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <line x1="18" y1="6" x2="6" y2="18" />
-                          <line x1="6" y1="6" x2="18" y2="18" />
-                        </svg>
-                        {sq ? "Nuk mbulohet" : "Not covered"}
-                      </span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <p className={styles.footnote}>
-          {sq
-            ? "* Kjo tabelë është përmbledhje e garancionit të plotë të kompanisë. Për garancionin e plotë na kontaktoni."
-            : "* This table is a summary of the company's full warranty. For the full warranty, please contact us."}
-        </p>
-      </div>
+        <section className={styles.planGrid} aria-label={sq ? "Paketat e garancisë" : "Warranty packages"}>
+          {plans.map((plan, index) => {
+            const duration = warrantyRows[0].coverage[index];
+            const mileage = warrantyRows[1].coverage[index];
+            return <article key={plan.name} className={`${styles.planCard} ${index === 1 ? styles.recommended : ""}`}>
+              <div className={styles.planTop}>
+                <span className={styles.shield} aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+                {index === 1 && <span className={styles.popular}>{sq ? "Më e kërkuara" : "Most popular"}</span>}
+              </div>
+              <h2 className={styles.planName}>{plan.name}</h2>
+              <p className={styles.planDescription}>{plan.description}</p>
+              <div className={styles.planLimit}>
+                <strong>{typeof duration !== "boolean" && duration[language]}</strong>
+                <span>{typeof mileage !== "boolean" && mileage[language]}</span>
+              </div>
+              <ul className={styles.featureList}>{plan.features.map(feature => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}</ul>
+              <Link href="/contact" className={`${styles.planButton} ${index === 1 ? styles.primaryButton : ""}`}>{sq ? "Na kontaktoni" : "Contact us"}<span aria-hidden="true">↗</span></Link>
+            </article>;
+          })}
+        </section>
+        <details id="coverage-title" className={styles.comparison}>
+          <summary><span>{sq ? "Krahaso mbulimin e plotë" : "Compare full coverage"}</span><span className={styles.expandHint}>{sq ? "Të gjitha komponentët" : "All components"}<span className={styles.chevron} aria-hidden="true">⌄</span></span></summary>
+          <p className={styles.scrollHint}>{sq ? "Në ekran të vogël, rrëshqitni tabelën për të parë të gjitha paketat." : "On smaller screens, swipe the table to see all packages."}</p>
+          <div className={styles.tableWrapper} tabIndex={0} role="region" aria-label={sq ? "Krahasimi i paketave të garancisë" : "Warranty package comparison"}>
+            <table className={`${styles.table} ${styles.comparisonTable}`}>
+              <thead><tr>
+                <th scope="col">{sq ? "Komponenti / Shërbimi" : "Component / Service"}</th>
+                <th scope="col">{sq ? "Basic (Bazë)" : "Basic"}</th>
+                <th scope="col" className={styles.featuredColumn}><span className={styles.popular}>{sq ? "Më e kërkuara" : "Most popular"}</span>Protect Plus</th>
+                <th scope="col">Protect Ultra</th>
+              </tr></thead>
+              <tbody>{warrantyRows.map(row => <tr key={row.label.en}>
+                <th scope="row" className={styles.pointName}>{row.label[language]}</th>
+                {row.coverage.map((value, i) => <td key={i} className={i === 1 ? styles.featuredColumn : undefined}>
+                  {typeof value === "boolean" ? <span className={value ? styles.covered : styles.notCovered} aria-label={value ? (sq ? "Mbulohet" : "Covered") : (sq ? "Nuk mbulohet" : "Not covered")}>{value ? "✓" : "✗"}</span> : value[language]}
+                </td>)}
+              </tr>)}</tbody>
+            </table>
+          </div>
+        </details>
+          <p className={styles.footnote}>{sq ? "* Sqarim: Në paketat Basic dhe Protect Plus, garancia për motorin dhe transmisionin/kambion mbulon pjesët jo-konsumuese. Në paketën Protect Ultra, mbulimi përfshin pjesët konsumuese dhe jo-konsumuese (përveç vajrave, filtrave dhe gomave), sipas kushteve të garancisë." : "* Clarification: Basic and Protect Plus cover non-consumable engine and transmission/gearbox parts. Protect Ultra includes consumable and non-consumable parts (excluding oils, filters and tyres), subject to the warranty terms."}</p>
+        <section className={styles.pricingSection} id="warranty-contact" aria-label={sq ? "Kontakti për garancinë" : "Warranty enquiries"}>
+            <aside className={styles.ultraCard}>
+              <span className={styles.ultraLabel}>PROTECT ULTRA</span>
+              <h3>{sq ? "Mbrojtje e plotë, deri te regjistrimi" : "Complete protection, through to registration"}</h3>
+              <p>{sq ? "Për çmimin e paketës Protect Ultra, na kontaktoni për një ofertë sipas automjetit tuaj. Ne kujdesemi për transportin deri në Kosovë, doganimin dhe regjistrimin." : "Contact us for a Protect Ultra quote tailored to your vehicle. We handle transport to Kosovo, customs clearance and registration."}</p>
+              <Link href="/contact" className={styles.contactButton}>{sq ? "Na kontaktoni" : "Contact us"}<span aria-hidden="true"> →</span></Link>
+            </aside>
+        </section>
+      </main>
       <Footer />
     </>
   );

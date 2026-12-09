@@ -1,0 +1,6 @@
+Generated with the built-in image_gen tool for the homepage hero.
+
+Prompt:
+Generate a photorealistic premium automotive website background, panoramic 16:9 composition. A graphite grey luxury German sport sedan in front three-quarter view, entire car visible, positioned on the RIGHT HALF of the frame, facing slightly left. Elegant modern glass and warm concrete showroom behind it, evening golden hour light, realistic stone paving. LEFT HALF mostly dark uncluttered shaded architecture and negative space for white headline and search UI overlay. Camera low, sophisticated editorial automotive photography, natural neutral charcoal palette, subtle warm sunset highlights, no blue color cast. No text, no UI, no people, no watermark. This is a background image for a real car dealership website.
+
+Converted to WebP for the website (1672 x 941, quality 85).

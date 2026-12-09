@@ -737,7 +737,7 @@ function CarsPageInner() {
                         : [...filters.bodyTypes, body.name]
                     )
                   }
-                  style={{ borderColor: isChecked ? "#0d6efd" : "#d1d5db" }}
+                  style={{ borderColor: isChecked ? "#0d6efd" : "var(--color-border)" }}
                 >
                   <input
                     type="checkbox"
@@ -834,7 +834,7 @@ function CarsPageInner() {
                   gap: "12px",
                   cursor: "pointer",
                   fontSize: "16px",
-                  color: "#111827",
+                  color: "var(--color-text-primary)",
                 }}
               >
                 <input
@@ -923,7 +923,7 @@ function CarsPageInner() {
                   gap: "12px",
                   cursor: "pointer",
                   fontSize: "16px",
-                  color: "#111827",
+                  color: "var(--color-text-primary)",
                 }}
               >
                 <input
@@ -1038,7 +1038,7 @@ function RangeInput({
             right: "12px",
             top: "50%",
             transform: "translateY(-50%)",
-            color: "#6b7280",
+            color: "var(--color-text-secondary)",
             fontSize: suffix.length > 1 ? "13px" : "15px",
             fontWeight: suffix.length > 1 ? 500 : 400,
           }}

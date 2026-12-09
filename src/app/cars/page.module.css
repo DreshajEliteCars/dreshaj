@@ -5,13 +5,13 @@
   display: flex;
   gap: 32px;
   align-items: flex-start;
-  zoom: 0.8;
+  zoom: 1;
 }
 
 /* SIDEBAR ACCORDION */
 .filtersSidebar {
   flex: 0 0 300px;
-  background: white;
+  background: var(--color-surface-default);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   position: sticky;
@@ -37,7 +37,7 @@
 
 .clearFilters {
   font-size: 14px;
-  color: var(--color-primary-default);
+  color: var(--color-text-and-icon-link);
   background: none;
   border: none;
   cursor: pointer;
@@ -49,7 +49,7 @@
 
 /* Empty / loading / error state */
 .emptyState {
-  background: white;
+  background: var(--color-surface-default);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 48px 24px;
@@ -86,12 +86,12 @@
   font-weight: 600;
   text-align: left;
   color: var(--color-text-primary);
-  background: white;
+  background: var(--color-surface-default);
   transition: background 0.2s;
 }
 
 .accordionItem:hover {
-  background: #f8f9fa;
+  background: var(--color-surface-default);
 }
 
 .accordionItem svg {
@@ -110,7 +110,7 @@
 }
 
 .accordionItem.active {
-  background: #f8f9fa;
+  background: var(--color-surface-default);
   border-left: 3px solid var(--color-primary-default);
   padding-left: 21px;
 }
@@ -142,7 +142,7 @@
 .sortWrapper select {
   border: none;
   background: transparent;
-  color: var(--color-primary-default);
+  color: var(--color-text-and-icon-link);
   font-weight: 600;
   outline: none;
   cursor: pointer;
@@ -155,13 +155,13 @@
   flex-wrap: wrap;
   align-items: center;
   margin-bottom: 24px;
-  background: white;
+  background: var(--color-surface-default);
   padding: 12px 16px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
 }
 .chip {
-  background: #f1f3f5;
+  background: var(--color-surface-default);
   color: var(--color-text-primary);
   border-radius: var(--radius-full);
   padding: 8px 16px;
@@ -193,7 +193,7 @@
 .horizontalCard {
   position: relative;
   display: flex;
-  background: white;
+  background: var(--color-surface-default);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -227,7 +227,7 @@
   position: relative;
   width: 420px;
   flex-shrink: 0;
-  background: #e9ecef;
+  background: var(--color-surface-default);
 }
 .cardImageArea img {
   width: 100%;
@@ -248,8 +248,8 @@
   gap: 6px;
 }
 .durresBadge {
-  background: #eff6ff;
-  color: var(--color-primary-default, #0d6efd);
+  background: var(--color-surface-default);
+  color: var(--color-text-and-icon-link);
   font-size: 12px;
   padding: 6px 10px;
   border-radius: 6px;
@@ -303,8 +303,8 @@
   flex-shrink: 0;
 }
 .favButton:hover {
-  background: #f8f9fa;
-  color: var(--color-primary-default);
+  background: var(--color-surface-default);
+  color: var(--color-text-and-icon-link);
   border-color: var(--color-primary-default);
 }
 
@@ -326,7 +326,7 @@
 .financeOptions {
   margin-top: 8px;
   font-size: 14px;
-  color: var(--color-primary-default);
+  color: var(--color-text-and-icon-link);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -346,7 +346,7 @@
   flex-wrap: wrap;
 }
 .traitBadge {
-  background: #f1f3f5;
+  background: var(--color-surface-default);
   color: var(--color-text-primary);
   padding: 10px 16px;
   border-radius: var(--radius-md);
@@ -376,17 +376,17 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: var(--color-surface-default);
   border: 1px solid var(--color-border);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: bold;
   font-size: 20px;
-  color: black;
+  color: var(--color-text-primary);
 }
 .showMoreLink {
-  color: var(--color-primary-default);
+  color: var(--color-text-and-icon-link);
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
@@ -432,7 +432,7 @@
   z-index: 1000;
 }
 .modalContent {
-  background: white;
+  background: var(--color-surface-default);
   width: 440px;
   max-width: 90vw;
   border-radius: 8px;
@@ -446,7 +446,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 16px 24px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-border);
 }
 .modalTitle {
   font-weight: 600;
@@ -454,14 +454,14 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #111827;
+  color: var(--color-text-primary);
 }
 .closeButton {
   background: none;
   border: none;
   font-size: 24px;
   cursor: pointer;
-  color: #4b5563;
+  color: var(--color-text-secondary);
 }
 .modalBody {
   padding: 24px;
@@ -483,7 +483,7 @@
 }
 .formGroup label {
   font-size: 14px;
-  color: #4b5563;
+  color: var(--color-text-secondary);
 }
 
 /* Custom Select styling to look nice */
@@ -495,13 +495,13 @@
   -webkit-appearance: none;
   -moz-appearance: none;
   padding: 12px 16px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
   font-size: 15px;
   width: 100%;
   outline: none;
-  background-color: white;
-  color: #111827;
+  background-color: var(--color-surface-default);
+  color: var(--color-text-primary);
   cursor: pointer;
 }
 .selectInput:focus, .textInput:focus {
@@ -514,33 +514,33 @@
   top: 50%;
   transform: translateY(-50%);
   pointer-events: none;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   font-size: 12px;
 }
 
 .textInput {
   padding: 12px 16px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
   font-size: 15px;
   width: 100%;
   outline: none;
-  color: #111827;
+  color: var(--color-text-primary);
 }
 .textInput::placeholder {
-  color: #9ca3af;
+  color: var(--color-text-secondary);
 }
 .modalFooter {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 16px 24px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--color-border);
 }
 .clearButton {
   background: none;
   border: none;
-  color: #0d6efd;
+  color: var(--color-text-and-icon-link);
   font-weight: 600;
   cursor: pointer;
   padding: 8px 0;
@@ -573,7 +573,7 @@
   padding: 4px;
 }
 .bodyTypeCard {
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 16px;
   position: relative;
@@ -584,7 +584,7 @@
   transition: border-color 0.2s;
 }
 .bodyTypeCard:hover {
-  border-color: #9ca3af;
+  border-color: var(--color-border);
 }
 .bodyTypeCheckbox {
   position: absolute;
@@ -601,14 +601,14 @@
 }
 .bodyTypeName {
   font-size: 14px;
-  color: #111827;
+  color: var(--color-text-primary);
   font-weight: 500;
   text-align: center;
   margin-bottom: 2px;
 }
 .bodyTypeCount {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   text-align: center;
 }
 
@@ -631,7 +631,7 @@
   justify-content: center;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: white;
+  background: var(--color-surface-default);
   color: var(--color-text-primary);
   font-size: 14px;
   font-weight: 500;
@@ -640,8 +640,8 @@
 }
 .pageNumber:hover:not(.pageActive),
 .pageNav:hover:not(:disabled) {
-  background: #f8f9fa;
-  border-color: #9ca3af;
+  background: var(--color-surface-default);
+  border-color: var(--color-border);
 }
 .pageActive {
   background: var(--color-primary-default);
@@ -660,3 +660,10 @@
   font-size: 14px;
   user-select: none;
 }
+
+/* Neutral raised surfaces give controls separation in the shared dark theme. */
+.accordionItem:hover, .accordionItem.active, .favButton:hover,
+.traitBadge, .chip, .bodyTypeCard:hover { background: #252b33; }
+.horizontalCard:hover { border-color: #536071; box-shadow: 0 12px 28px #0003; }
+.sortWrapper select { background: #1b2026; border: 1px solid var(--color-border); border-radius: 8px; padding: 8px 10px; }
+.modalContent { max-height: calc(100svh - 32px); overflow-y: auto; }

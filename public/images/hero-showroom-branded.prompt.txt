@@ -1,0 +1,8 @@
+Edited with the built-in image_gen tool.
+Edit target: hero-showroom.webp
+Logo reference: logo.png
+
+Prompt:
+Edit image 1 (car showroom photograph). Image 2 is the exact Dreshaj Elite Cars logo reference. Make one localized change ONLY: place the white Dreshaj Elite Cars logo from image 2 onto the currently blank black FRONT LICENSE PLATE of the BMW. Fit the logo neatly within the license plate boundaries, scaled to fit, perspective matched to the plate, realistic printed white branding on matte black plate. Preserve the complete existing scene, composition, car, showroom, lighting, colors, shadows, framing, dimensions and left-side negative space. Do not add any other text or branding elsewhere. Output the edited original photograph, not a mockup or collage.
+
+Converted to WebP at quality 90.

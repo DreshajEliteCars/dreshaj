@@ -21,6 +21,7 @@ import OptionIcon from "../../../components/OptionIcon";
 import InspectionSection from "./InspectionSection";
 import VehicleCondition from "./VehicleCondition";
 import AccidentHistory from "./AccidentHistory";
+import WarrantyPlans from "../../../components/WarrantyPlans";
 import styles from "./page.module.css";
 
 const numberFormatter = new Intl.NumberFormat("en-US");
@@ -285,6 +286,8 @@ function CarDetailInner({ id }: { id: string }) {
           Deri në Durrës
         </span>
       </div>
+
+      <WarrantyPlans carId={id} protectPlusPrice={car.protect_plus_price_eur} />
 
       <div className={styles.ctaRow}>
         <a

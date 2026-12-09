@@ -60,7 +60,7 @@ export default function Kalkulatori() {
 
       <main className={styles.calcPage}>
         <div className={styles.calcContainer}>
-          <Link href="/" style={{ color: '#0050d2', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '18px', marginBottom: '24px' }}>
+          <Link href="/" style={{ color: 'var(--color-text-and-icon-link)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '18px', marginBottom: '24px' }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
             Back
           </Link>
