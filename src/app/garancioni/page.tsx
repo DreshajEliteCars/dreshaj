@@ -12,17 +12,42 @@ import styles from "./page.module.css";
 export default function GarancioniPage() {
   const { language } = useLanguage();
   const sq = language === "sq";
+  const plans = [
+    { name: "Basic", description: sq ? "Siguri në kilometrat e parë." : "Confidence for your first journeys.", features: sq ? ["Motor dhe kambio: pjesë jo-konsumuese", "Mbrojtje nga dëmtimet gjatë transportit", "Çelësi primar i automjetit"] : ["Engine and gearbox: non-consumable parts", "Protection against transport damage", "Primary vehicle key"] },
+    { name: "Protect Plus", description: sq ? "Më shumë mbrojtje, për më gjatë." : "More protection, for longer.", features: sq ? ["Motor dhe kambio: pjesë jo-konsumuese", "Turbinë, diferencial, ECU dhe reduktor", "Dëmtimet gjatë transportit dhe çelësi primar"] : ["Engine and gearbox: non-consumable parts", "Turbo, differential, ECU and reduction gear", "Transport damage and primary vehicle key"] },
+    { name: "Protect Ultra", description: sq ? "Mbulimi ynë më i plotë." : "Our most comprehensive coverage.", features: sq ? ["Pjesë konsumuese dhe jo-konsumuese*", "Sistemet mekanike, elektrike dhe të ftohjes", "Transport, doganim dhe regjistrim nga ne"] : ["Consumable and non-consumable parts*", "Mechanical, electrical and cooling systems", "Transport, customs clearance and registration by us"] },
+  ];
   return (
     <>
       <Header />
       <main className={styles.pageWrapper}>
         <Suspense fallback={null}><BackLink /></Suspense>
-        <h1 className={styles.pageTitle}>{sq ? "GARANCIA & MBROJTJA E AUTOMJETEVE" : "VEHICLE WARRANTY & PROTECTION"}</h1>
+        <h1 className={styles.pageTitle}>{sq ? "Garancia & mbrojtja e automjeteve" : "Vehicle warranty & protection"}</h1>
         <p className={styles.pageSubtitle}>
           {sq ? "Bleni me siguri të plotë. Çdo automjet në autosallonin tonë kalon nëpër kontrolle të detajuara teknike përpara dorëzimit. Për t’ju ofruar qetësi maksimale në çdo kilometër, ne ofrojmë tri paketa fleksibile garancie të përshtatura sipas nevojave tuaja." : "Buy with complete confidence. Every vehicle in our showroom undergoes detailed technical checks before delivery. For peace of mind on every journey, we offer three flexible warranty packages tailored to your needs."}
         </p>
-        <section aria-labelledby="coverage-title">
-          <h2 id="coverage-title" className={styles.sectionTitle}>{sq ? "Zgjidhni paketën tuaj të garancisë" : "Choose your warranty package"}</h2>
+        <section className={styles.planGrid} aria-label={sq ? "Paketat e garancisë" : "Warranty packages"}>
+          {plans.map((plan, index) => {
+            const duration = warrantyRows[0].coverage[index];
+            const mileage = warrantyRows[1].coverage[index];
+            return <article key={plan.name} className={`${styles.planCard} ${index === 1 ? styles.recommended : ""}`}>
+              <div className={styles.planTop}>
+                <span className={styles.shield} aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+                {index === 1 && <span className={styles.popular}>{sq ? "Më e kërkuara" : "Most popular"}</span>}
+              </div>
+              <h2 className={styles.planName}>{plan.name}</h2>
+              <p className={styles.planDescription}>{plan.description}</p>
+              <div className={styles.planLimit}>
+                <strong>{typeof duration !== "boolean" && duration[language]}</strong>
+                <span>{typeof mileage !== "boolean" && mileage[language]}</span>
+              </div>
+              <ul className={styles.featureList}>{plan.features.map(feature => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}</ul>
+              <Link href="/contact" className={`${styles.planButton} ${index === 1 ? styles.primaryButton : ""}`}>{sq ? "Na kontaktoni" : "Contact us"}<span aria-hidden="true">↗</span></Link>
+            </article>;
+          })}
+        </section>
+        <details id="coverage-title" className={styles.comparison}>
+          <summary><span>{sq ? "Krahaso mbulimin e plotë" : "Compare full coverage"}</span><span className={styles.expandHint}>{sq ? "Të gjitha komponentët" : "All components"}<span className={styles.chevron} aria-hidden="true">⌄</span></span></summary>
           <p className={styles.scrollHint}>{sq ? "Në ekran të vogël, rrëshqitni tabelën për të parë të gjitha paketat." : "On smaller screens, swipe the table to see all packages."}</p>
           <div className={styles.tableWrapper} tabIndex={0} role="region" aria-label={sq ? "Krahasimi i paketave të garancisë" : "Warranty package comparison"}>
             <table className={`${styles.table} ${styles.comparisonTable}`}>
@@ -40,8 +65,8 @@ export default function GarancioniPage() {
               </tr>)}</tbody>
             </table>
           </div>
+        </details>
           <p className={styles.footnote}>{sq ? "* Sqarim: Në paketat Basic dhe Protect Plus, garancia për motorin dhe transmisionin/kambion mbulon pjesët jo-konsumuese. Në paketën Protect Ultra, mbulimi përfshin pjesët konsumuese dhe jo-konsumuese (përveç vajrave, filtrave dhe gomave), sipas kushteve të garancisë." : "* Clarification: Basic and Protect Plus cover non-consumable engine and transmission/gearbox parts. Protect Ultra includes consumable and non-consumable parts (excluding oils, filters and tyres), subject to the warranty terms."}</p>
-        </section>
         <section className={styles.pricingSection} id="warranty-contact" aria-label={sq ? "Kontakti për garancinë" : "Warranty enquiries"}>
             <aside className={styles.ultraCard}>
               <span className={styles.ultraLabel}>PROTECT ULTRA</span>
