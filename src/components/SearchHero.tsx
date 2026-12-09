@@ -56,7 +56,7 @@ export default function SearchHero() {
             <h1 className={styles.heroTitle}>{t("hero_heading")}<br /><span>{t("hero_heading_accent")}</span></h1>
             <p className={styles.heroDescription}>{t("hero_description")}</p>
             <ul className={styles.heroBenefits}>
-              {[t("hero_benefit_selection"), t("hero_benefit_import"), t("hero_benefit_support")].map(benefit => (
+              {[t("hero_benefit_selection"), t("hero_benefit_import")].map(benefit => (
                 <li key={benefit}><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M21 11a9 9 0 1 1-5-8" /><path d="m9 10 3 3L22 3" /></svg>{benefit}</li>
               ))}
             </ul>
