@@ -1236,6 +1236,12 @@ function normalizeListing(item, target, exchangeRate) {
   const mileageKm = toInteger(item.Mileage);
   const modelName = cleanText(item.Model);
 
+  // Exclude Twizy before normalization/detail enrichment so deleted listings
+  // cannot be imported again. Encar may supply the Korean or English name.
+  if (target.canonicalName === 'Renault' && /twizy|트위지/i.test(modelName || '')) {
+    return { row: null, errors: ['excluded model: Renault Twizy'] };
+  }
+
   if (!sourceId) errors.push('missing Id');
   if (!year) errors.push('missing year');
   if (!modelName) errors.push('missing model');
