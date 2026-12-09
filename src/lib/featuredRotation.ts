@@ -13,5 +13,7 @@ export function featuredDayIndex(now = new Date()): number {
 /** Rotate within each brand's recent inventory; empty brands are skipped. */
 export function selectDailyFeatured<T>(pools: T[][], now = new Date()): T[] {
   const day = featuredDayIndex(now);
-  return pools.flatMap(pool => pool.length ? [pool[day % pool.length]] : []);
+  // Move opposite to newest-first inventory prepends. Advancing the index
+  // with the day would keep selecting yesterday's car when one new car arrives.
+  return pools.flatMap(pool => pool.length ? [pool[(pool.length - day % pool.length) % pool.length]] : []);
 }
