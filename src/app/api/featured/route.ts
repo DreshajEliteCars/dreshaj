@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { getServerSupabase } from "../../../lib/supabaseServer";
+import { FEATURED_MAKES, FEATURED_POOL_SIZE, selectDailyFeatured } from "../../../lib/featuredRotation";
 
 /**
  * GET /api/featured — Homepage featured + local cars
  *
- * Returns both datasets in one call so the homepage only makes a
- * single request instead of two separate Supabase queries.
+ * Returns both datasets in one browser request. Featured cars rotate
+ * daily through each brand's 24 newest priced listings with a thumbnail.
+ * Local inventory keeps its existing newest-first order.
  */
 
 // Same class of issue already fixed for /api/cars and the inspection
@@ -42,18 +44,21 @@ export async function GET(): Promise<Response> {
     return NextResponse.json({ famous: [], local: [] });
   }
 
-  const [famous, local] = await Promise.all([
-    fetchWithRetry("famous", () =>
+  const [pools, local] = await Promise.all([
+    Promise.all(FEATURED_MAKES.map(make => fetchWithRetry(`famous ${make}`, () =>
       supabase
         .from("cars")
         .select(
           "source_id, make, model, trim, registration_year, mileage_km, " +
           "fuel_type, power_hp, price_eur, image_url, images"
         )
-        .in("make", ["BMW", "Volkswagen", "Mercedes-Benz", "Audi"])
-        .order("photo_count", { ascending: false })
-        .limit(4)
-    ),
+        .eq("make", make)
+        .gt("price_eur", 0)
+        .not("image_url", "is", null)
+        .order("created_at", { ascending: false })
+        .order("source_id", { ascending: true })
+        .limit(FEATURED_POOL_SIZE)
+    ))),
     fetchWithRetry("local", () =>
       supabase
         .from("local_cars")
@@ -64,7 +69,7 @@ export async function GET(): Promise<Response> {
   ]);
 
   return NextResponse.json(
-    { famous, local },
+    { famous: selectDailyFeatured(pools), local },
     { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120" } }
   );
 }
