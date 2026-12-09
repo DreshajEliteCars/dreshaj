@@ -2,7 +2,6 @@
 
 import Header from "../components/Header";
 import SearchHero from "../components/SearchHero";
-import BodyTypeGrid from "../components/BodyTypeGrid";
 import CarGrid from "../components/CarGrid";
 import Footer from "../components/Footer";
 import styles from "./page.module.css";
@@ -76,7 +75,6 @@ export default function Home() {
       <Header />
       <SearchHero />
       <div className={styles.mainContent}>
-        <BodyTypeGrid />
         {famousCarItems.length > 0 && (
           <CarGrid title={t("most_wanted")} cars={famousCarItems} showOpacity={false} />
         )}

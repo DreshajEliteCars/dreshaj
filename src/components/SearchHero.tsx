@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import styles from "./SearchHero.module.css";
+import BodyTypeGrid from "./BodyTypeGrid";
 import { useLanguage } from "../context/LanguageContext";
 import { useRouter } from "next/navigation";
 
@@ -50,7 +51,18 @@ export default function SearchHero() {
   return (
     <>
       <section className={styles.searchSection}>
-        <div className={styles.searchBox}>
+        <div className={styles.heroInner}>
+          <div className={styles.heroCopy}>
+            <div className={styles.eyebrow}><span aria-hidden="true">✦</span> DRESHAJ ELITE CARS</div>
+            <h1 className={styles.heroTitle}>{t("hero_heading")}<br /><span>{t("hero_heading_accent")}</span></h1>
+            <p className={styles.heroDescription}>{t("hero_description")}</p>
+            <ul className={styles.heroBenefits}>
+              {[t("hero_benefit_selection"), t("hero_benefit_import"), t("hero_benefit_support")].map(benefit => (
+                <li key={benefit}><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M21 11a9 9 0 1 1-5-8" /><path d="m9 10 3 3L22 3" /></svg>{benefit}</li>
+              ))}
+            </ul>
+          </div>
+        <form className={styles.searchBox} onSubmit={e => { e.preventDefault(); submit(); }}>
           {/* Tabs */}
           <div className={styles.searchTabs}>
             <div className={`${styles.searchTab} ${styles.searchTabActive}`}>
@@ -59,15 +71,16 @@ export default function SearchHero() {
                 <circle cx="8" cy="20" r="2" />
                 <circle cx="20" cy="20" r="2" />
               </svg>
+              {t("search_title")}
             </div>
           </div>
 
           <div className={styles.searchBody}>
-            <div className={styles.searchTitle}>{t("search_title")}</div>
-
             <div className={styles.searchRow}>
               <div className={styles.selectWrapper}>
+                <label className={styles.fieldLabel} htmlFor="hero-make">{t("make")}</label>
                 <select
+                  id="hero-make"
                   className={styles.selectField}
                   value={filters.make}
                   onChange={(e) =>
@@ -85,7 +98,9 @@ export default function SearchHero() {
               </div>
 
               <div className={styles.selectWrapper}>
+                <label className={styles.fieldLabel} htmlFor="hero-model">{t("model")}</label>
                 <select
+                  id="hero-model"
                   className={styles.selectField}
                   value={filters.model}
                   onChange={(e) => update("model", e.target.value)}
@@ -110,7 +125,9 @@ export default function SearchHero() {
 
             <div className={styles.searchRow}>
               <div className={styles.selectWrapper}>
+                <label className={styles.fieldLabel} htmlFor="hero-price">{t("price_up_to")}</label>
                 <select
+                  id="hero-price"
                   className={styles.selectField}
                   value={filters.priceTo ?? ""}
                   onChange={(e) =>
@@ -128,7 +145,9 @@ export default function SearchHero() {
               </div>
 
               <div className={styles.selectWrapper}>
+                <label className={styles.fieldLabel} htmlFor="hero-year">{t("year_from")}</label>
                 <select
+                  id="hero-year"
                   className={styles.selectField}
                   value={filters.registrationFrom ?? ""}
                   onChange={(e) =>
@@ -151,10 +170,10 @@ export default function SearchHero() {
 
             <div className={styles.submitContainer}>
               <button
-                type="button"
+                type="submit"
                 className={styles.searchButtonFull}
-                onClick={submit}
               >
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
                 {t("search_btn")}
               </button>
               
@@ -168,6 +187,7 @@ export default function SearchHero() {
                   }}
                 >
                   {t("detailed_search")}
+                  <span aria-hidden="true"> →</span>
                 </a>
                 
                 {anyActive && (
@@ -182,6 +202,8 @@ export default function SearchHero() {
               </div>
             </div>
           </div>
+        </form>
+        <div className={styles.bodyTypes}><BodyTypeGrid /></div>
         </div>
       </section>
 

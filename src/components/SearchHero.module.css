@@ -1,223 +1,67 @@
-/* ========================= */
-/* SEARCH BOX                 */
-/* ========================= */
 .searchSection {
-  background: var(--color-canvas-default);
-  padding: 24px 0 32px;
-}
-
-.searchBox {
-  max-width: 840px;
-  margin: 0 auto;
-  background: var(--color-surface-default);
-  border-radius: var(--border-radius-m);
-  box-shadow: var(--scr-elevation-low);
+  position: relative;
+  isolation: isolate;
+  background: #101317;
+  color: #fff;
+  padding: 64px 32px 36px;
   overflow: hidden;
 }
-
-.searchTabs {
-  display: flex;
-  border-bottom: 1px solid var(--color-stroke-divider);
-}
-
-.searchTab {
-  flex: 0 0 auto;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #888;
-  font-size: 20px;
-  border-bottom: 2px solid transparent;
-  transition: border-color 0.2s, color 0.2s;
-  cursor: pointer;
-}
-
-.searchTab:hover {
-  color: #333;
-}
-
-.searchTabActive {
-  color: var(--color-text-and-icon-default);
-  border-bottom-color: var(--color-stroke-strong);
-}
-
-.searchTab svg {
-  width: 28px;
-  height: 28px;
-}
-
-.searchBody {
-  padding: 16px 20px 12px;
-}
-
-.searchTitle {
-  font-size: 14px;
-  font-weight: 500;
-  color: #333;
-  margin-bottom: 12px;
-}
-
-.searchRow {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.selectWrapper {
-  position: relative;
-  flex: 1;
-}
-
-.selectField {
-  width: 100%;
-  height: 40px;
-  padding: 0 32px 0 12px;
-  border: 1px solid var(--color-stroke-default);
-  border-radius: var(--border-radius-s);
-  font-size: var(--scr-font-size-s);
-  color: var(--color-text-and-icon-default);
-  background: var(--color-surface-default);
-  appearance: none;
-  -webkit-appearance: none;
-  cursor: pointer;
-}
-
-.selectField:focus {
-  outline: none;
-  border-color: var(--color-stroke-strong);
-}
-
-.selectArrow {
+.searchSection::before {
+  content: "";
   position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  color: #888;
-  font-size: 12px;
+  inset: 0;
+  z-index: -2;
+  background: url('/images/hero-showroom.webp') 62% center / cover no-repeat;
 }
-
-.searchRow2 {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 8px;
+.searchSection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #101317 0%, transparent 32%), linear-gradient(90deg, #101317 1%, rgba(16,19,23,.97) 21%, rgba(16,19,23,.76) 42%, rgba(16,19,23,.08) 75%);
 }
-
-.europeSelect {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid var(--color-stroke-default);
-  border-radius: var(--border-radius-s);
-  padding: 0 12px;
-  height: 40px;
-  font-size: var(--scr-font-size-s);
-  color: var(--color-text-and-icon-default);
-  background: var(--color-surface-default);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.europeFlag {
-  width: 20px;
-  height: 14px;
-  background: linear-gradient(180deg, #003399 50%, #003399 50%);
-  border-radius: 1px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.europeFlag::after {
-  content: "★";
-  color: #ffcc00;
-  font-size: 8px;
-}
-
-.europeSelectArrow {
-  color: #888;
-  font-size: 12px;
-  margin-left: 4px;
-}
-
-.cityInput {
-  flex: 1;
-  height: 40px;
-  padding: 0 12px;
-  border: 1px solid var(--color-stroke-default);
-  border-radius: var(--border-radius-s);
-  font-size: var(--scr-font-size-s);
-  color: var(--color-text-and-icon-default);
-  background: var(--color-surface-default);
-}
-
-.cityInput::placeholder {
-  color: var(--color-text-and-icon-muted);
-}
-
-.cityInput:focus {
-  outline: none;
-  border-color: var(--color-stroke-strong);
-}
-
-.searchButtonFull {
-  width: 100%;
-  height: 48px;
-  background-color: var(--button-primary-bg-color);
-  color: var(--button-primary-color);
-  font-size: 16px;
-  font-weight: var(--scr-font-weight-bold);
-  border-radius: var(--border-radius-m);
-  transition: background-color 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.searchButtonFull:hover {
-  background-color: var(--button-primary-hover-bg-color);
-}
-
-.submitContainer {
-  margin-top: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.actionLinks {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-}
-
-.clearFiltersBtn {
-  background: none;
-  border: none;
-  color: var(--color-text-and-icon-muted);
-  cursor: pointer;
-  font-size: var(--scr-font-size-s);
-  font-weight: 500;
-  text-decoration: underline;
-}
-
-.refineLink {
-  color: var(--color-text-and-icon-link);
-  font-size: var(--scr-font-size-s);
-  cursor: pointer;
-}
-
-.refineLink:hover {
-  text-decoration: underline;
-}
-
-/* ========================= */
-/* MODAL                      */
-/* ========================= */
+.heroInner { max-width: 1240px; margin: 0 auto; }
+.heroCopy { max-width: 650px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px; border: 1px solid #ffffff30; border-radius: 30px; background: #ffffff0c; color: #d8dce1; letter-spacing: .14em; font-size: 10px; font-weight: 600; }
+.eyebrow span { color: #fff; font-size: 15px; }
+.heroTitle { font-size: clamp(36px, 4vw, 60px); font-weight: 600; line-height: 1.12; letter-spacing: -.045em; margin: 23px 0 22px; }
+.heroTitle span { color: #c3c6ca; }
+.heroDescription { max-width: 530px; color: #bfc3ca; font-size: 15px; line-height: 1.8; }
+.heroBenefits { display: flex; flex-wrap: wrap; gap: 12px 23px; list-style: none; padding: 0; margin: 23px 0 32px; }
+.heroBenefits li { display: flex; align-items: center; gap: 7px; color: #c0c4c9; font-size: 11px; }
+.heroBenefits svg { flex-shrink: 0; color: #e0e3e7; }
+.searchBox { width: min(100%, 580px); margin: 0; background: rgba(39,44,50,.67); border: 1px solid #ffffff2c; border-radius: 18px; box-shadow: 0 20px 60px #0003; backdrop-filter: blur(18px); }
+.searchTabs { padding: 20px 24px 0; }
+.searchTab { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 500; color: #e5e7eb; }
+.searchTab svg { width: 24px; height: 24px; }
+.searchBody { padding: 20px 24px 22px; }
+.searchRow { display: flex; gap: 14px; margin-bottom: 16px; }
+.selectWrapper { position: relative; flex: 1; min-width: 0; }
+.fieldLabel { display: block; font-size: 11px; color: #bfc3c9; margin-bottom: 7px; }
+.selectField { width: 100%; height: 44px; padding: 0 28px 0 12px; border: 1px solid #ffffff30; border-radius: 7px; font: inherit; font-size: 12px; color: #f1f2f4; background: #ffffff09; appearance: none; cursor: pointer; }
+.selectField option { background: #252a30; color: white; }
+.selectField:disabled { color: #9ca1a9; cursor: not-allowed; }
+.selectField:focus-visible { outline: 2px solid var(--button-primary-bg-color); outline-offset: 3px; }
+.selectArrow { position: absolute; right: 12px; bottom: 14px; pointer-events: none; color: #a8adb5; font-size: 11px; }
+.submitContainer { margin-top: 22px; display: flex; flex-direction: column; gap: 15px; }
+.searchButtonFull, .searchButton { background: var(--button-primary-bg-color); color: var(--button-primary-color); font: inherit; font-size: 14px; font-weight: 600; border: none; border-radius: 7px; cursor: pointer; transition: background .2s, transform .2s; }
+.searchButtonFull { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 48px; }
+.searchButton { padding: 12px 20px; }
+.searchButtonFull:hover, .searchButton:hover { background: var(--button-primary-hover-bg-color); transform: translateY(-1px); }
+.actionLinks { display: flex; justify-content: center; align-items: center; gap: 16px; }
+.refineLink, .clearFiltersBtn { color: #d5d9df; background: none; border: none; font-size: 12px; cursor: pointer; text-decoration: none; }
+.refineLink:hover, .clearFiltersBtn:hover { color: white; text-decoration: underline; }
+.bodyTypes { max-width: 850px; margin: 30px auto 0; }
+.bodyTypes h2 { text-align: center; color: #f5f5f5; font-size: 15px; margin-bottom: 16px; }
+.bodyTypes a { background: #ffffff09; border: 1px solid #ffffff25; border-radius: 12px; padding: 17px 12px; transition: background .2s, transform .2s; }
+.bodyTypes a:hover { background: #ffffff18; transform: translateY(-3px); }
+.bodyTypes a span { color: #e3e5e8; font-size: 12px; }
+.bodyTypes a img { max-width: 100px; max-height: 48px; }
+.bodyTypes a > div { width: 100px; height: 48px; margin-bottom: 9px; }
+.bodyTypes button { background: #2b3037; color: white; border-color: #ffffff30; }
+.modalContent .selectField { color: var(--color-text-and-icon-default); background: var(--color-surface-default); border-color: var(--color-stroke-default); }
+.modalContent .selectField option { color: #333; background: white; }
+.modalContent .selectArrow { bottom: 14px; }
 .modalOverlay {
   position: fixed;
   top: 0;
@@ -290,43 +134,35 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* RESPONSIVE */
-@media (max-width: 860px) {
-  .searchBox { max-width: 100%; margin: 0 16px; }
-}
 
+@media (min-width: 1600px) {
+  .searchSection { padding-top: 80px; }
+}
+@media (max-width: 1000px) {
+  .searchSection { padding: 48px 24px 28px; }
+  .searchSection::before { background-position: 60% center; }
+  .searchSection::after { background: linear-gradient(0deg, #101317 0%, transparent 50%), linear-gradient(90deg, #101317 0%, #101317db 35%, #10131755 100%); }
+  .heroTitle { font-size: 46px; }
+}
 @media (max-width: 600px) {
-  .searchTabs {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; /* Firefox */
-  }
-  .searchTabs::-webkit-scrollbar {
-    display: none; /* Chrome/Safari/Opera */
-  }
-  .searchTab {
-    flex: 0 0 auto;
-    padding: 12px 16px;
-  }
-  .searchRow {
-    flex-direction: row;
-    gap: 8px;
-  }
-  .searchRow2 {
-    flex-direction: row;
-    gap: 8px;
-  }
-  .europeSelect {
-    flex: 1;
-    min-width: 0;
-  }
-  .cityInput {
-    flex: 1;
-    min-width: 0;
-  }
-  .selectField {
-    padding-left: 8px;
-    padding-right: 20px;
-    font-size: 13px;
-  }
+  .searchSection { padding: 32px 18px 20px; }
+  .searchSection::before { background-size: auto 420px; background-position: 65% top; opacity: .6; }
+  .searchSection::after { background: linear-gradient(0deg, #101317 50%, #10131720 100%); }
+  .heroCopy { padding-top: 10px; }
+  .heroTitle { font-size: clamp(32px, 8.5vw, 46px); margin: 20px 0 16px; }
+  .heroDescription { font-size: 13px; max-width: 90%; }
+  .heroBenefits { gap: 12px; margin: 20px 0 24px; }
+  .heroBenefits li { font-size: 10px; }
+  .eyebrow { font-size: 9px; }
+  .searchBox { border-radius: 14px; }
+  .searchTabs { padding: 18px 16px 0; }
+  .searchTab { font-size: 11px; }
+  .searchBody { padding: 18px 16px; }
+  .searchRow { gap: 10px; }
+  .selectField { font-size: 11px; padding-left: 9px; }
+  .bodyTypes { margin-top: 20px; }
+  .bodyTypes a { flex: 0 0 108px; padding: 14px 7px; }
+  .bodyTypes a > div { width: 90px; }
+  .bodyTypes a img { max-width: 82px; }
+  .modalContent { padding: 24px 18px; }
 }
