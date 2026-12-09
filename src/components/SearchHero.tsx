@@ -53,7 +53,6 @@ export default function SearchHero() {
       <section className={styles.searchSection}>
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <div className={styles.eyebrow}><span aria-hidden="true">✦</span> DRESHAJ ELITE CARS</div>
             <h1 className={styles.heroTitle}>{t("hero_heading")}<br /><span>{t("hero_heading_accent")}</span></h1>
             <p className={styles.heroDescription}>{t("hero_description")}</p>
             <ul className={styles.heroBenefits}>

@@ -71,7 +71,7 @@ export default function Home() {
   });
 
   return (
-    <>
+    <div className={styles.landingPage}>
       <Header />
       <SearchHero />
       <div className={styles.mainContent}>
@@ -97,6 +97,6 @@ export default function Home() {
         </div>
       </div>
       <Footer />
-    </>
+    </div>
   );
 }

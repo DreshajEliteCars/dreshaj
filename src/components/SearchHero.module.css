@@ -3,7 +3,10 @@
   isolation: isolate;
   background: #101317;
   color: #fff;
-  padding: 64px 32px 36px;
+  padding: clamp(16px, 3svh, 36px) clamp(20px, 5vw, 80px);
+  min-height: calc(100svh - 64px);
+  display: flex;
+  align-items: center;
   overflow: hidden;
 }
 .searchSection::before {
@@ -11,7 +14,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: url('/images/hero-showroom.webp') 62% center / cover no-repeat;
+  background: url('/images/hero-showroom-branded.webp') right center / cover no-repeat;
 }
 .searchSection::after {
   content: "";
@@ -20,44 +23,42 @@
   z-index: -1;
   background: linear-gradient(0deg, #101317 0%, transparent 32%), linear-gradient(90deg, #101317 1%, rgba(16,19,23,.97) 21%, rgba(16,19,23,.76) 42%, rgba(16,19,23,.08) 75%);
 }
-.heroInner { max-width: 1240px; margin: 0 auto; }
-.heroCopy { max-width: 650px; }
-.eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px; border: 1px solid #ffffff30; border-radius: 30px; background: #ffffff0c; color: #d8dce1; letter-spacing: .14em; font-size: 10px; font-weight: 600; }
-.eyebrow span { color: #fff; font-size: 15px; }
-.heroTitle { font-size: clamp(36px, 4vw, 60px); font-weight: 600; line-height: 1.12; letter-spacing: -.045em; margin: 23px 0 22px; }
+.heroInner { width: 100%; max-width: 1440px; margin: 0 auto; min-width: 0; }
+.heroCopy { max-width: 680px; }
+.heroTitle { font-size: clamp(32px, min(3.8vw, 6svh), 60px); font-weight: 600; line-height: 1.12; letter-spacing: -.045em; margin: clamp(12px, 2svh, 22px) 0 clamp(10px, 1.7svh, 18px); }
 .heroTitle span { color: #c3c6ca; }
-.heroDescription { max-width: 530px; color: #bfc3ca; font-size: 15px; line-height: 1.8; }
-.heroBenefits { display: flex; flex-wrap: wrap; gap: 12px 23px; list-style: none; padding: 0; margin: 23px 0 32px; }
+.heroDescription { max-width: 530px; color: #bfc3ca; font-size: clamp(12px, 1.05vw, 15px); line-height: 1.65; }
+.heroBenefits { display: flex; flex-wrap: wrap; gap: 12px 23px; list-style: none; padding: 0; margin: clamp(12px, 1.8svh, 20px) 0 clamp(16px, 2.2svh, 24px); }
 .heroBenefits li { display: flex; align-items: center; gap: 7px; color: #c0c4c9; font-size: 11px; }
 .heroBenefits svg { flex-shrink: 0; color: #e0e3e7; }
 .searchBox { width: min(100%, 580px); margin: 0; background: rgba(39,44,50,.67); border: 1px solid #ffffff2c; border-radius: 18px; box-shadow: 0 20px 60px #0003; backdrop-filter: blur(18px); }
-.searchTabs { padding: 20px 24px 0; }
+.searchTabs { padding: clamp(12px, 1.8svh, 20px) 22px 0; }
 .searchTab { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 500; color: #e5e7eb; }
 .searchTab svg { width: 24px; height: 24px; }
-.searchBody { padding: 20px 24px 22px; }
-.searchRow { display: flex; gap: 14px; margin-bottom: 16px; }
+.searchBody { padding: clamp(12px, 1.8svh, 20px) 22px clamp(14px, 2svh, 22px); }
+.searchRow { display: flex; gap: 14px; margin-bottom: clamp(10px, 1.5svh, 16px); }
 .selectWrapper { position: relative; flex: 1; min-width: 0; }
 .fieldLabel { display: block; font-size: 11px; color: #bfc3c9; margin-bottom: 7px; }
-.selectField { width: 100%; height: 44px; padding: 0 28px 0 12px; border: 1px solid #ffffff30; border-radius: 7px; font: inherit; font-size: 12px; color: #f1f2f4; background: #ffffff09; appearance: none; cursor: pointer; }
+.selectField { width: 100%; height: clamp(38px, 5.2svh, 44px); padding: 0 28px 0 12px; border: 1px solid #ffffff30; border-radius: 7px; font: inherit; font-size: 12px; color: #f1f2f4; background: #ffffff09; appearance: none; cursor: pointer; }
 .selectField option { background: #252a30; color: white; }
 .selectField:disabled { color: #9ca1a9; cursor: not-allowed; }
 .selectField:focus-visible { outline: 2px solid var(--button-primary-bg-color); outline-offset: 3px; }
 .selectArrow { position: absolute; right: 12px; bottom: 14px; pointer-events: none; color: #a8adb5; font-size: 11px; }
-.submitContainer { margin-top: 22px; display: flex; flex-direction: column; gap: 15px; }
+.submitContainer { margin-top: clamp(12px, 1.8svh, 22px); display: flex; flex-direction: column; gap: 12px; }
 .searchButtonFull, .searchButton { background: var(--button-primary-bg-color); color: var(--button-primary-color); font: inherit; font-size: 14px; font-weight: 600; border: none; border-radius: 7px; cursor: pointer; transition: background .2s, transform .2s; }
-.searchButtonFull { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 48px; }
+.searchButtonFull { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: clamp(40px, 5.5svh, 48px); }
 .searchButton { padding: 12px 20px; }
 .searchButtonFull:hover, .searchButton:hover { background: var(--button-primary-hover-bg-color); transform: translateY(-1px); }
 .actionLinks { display: flex; justify-content: center; align-items: center; gap: 16px; }
 .refineLink, .clearFiltersBtn { color: #d5d9df; background: none; border: none; font-size: 12px; cursor: pointer; text-decoration: none; }
 .refineLink:hover, .clearFiltersBtn:hover { color: white; text-decoration: underline; }
-.bodyTypes { max-width: 850px; margin: 30px auto 0; }
+.bodyTypes { max-width: 850px; margin: clamp(12px, 2svh, 26px) auto 0; }
 .bodyTypes h2 { text-align: center; color: #f5f5f5; font-size: 15px; margin-bottom: 16px; }
-.bodyTypes a { background: #ffffff09; border: 1px solid #ffffff25; border-radius: 12px; padding: 17px 12px; transition: background .2s, transform .2s; }
+.bodyTypes a { background: #ffffff09; border: 1px solid #ffffff25; border-radius: 12px; padding: clamp(10px, 1.6svh, 17px) 12px; transition: background .2s, transform .2s; }
 .bodyTypes a:hover { background: #ffffff18; transform: translateY(-3px); }
 .bodyTypes a span { color: #e3e5e8; font-size: 12px; }
 .bodyTypes a img { max-width: 100px; max-height: 48px; }
-.bodyTypes a > div { width: 100px; height: 48px; margin-bottom: 9px; }
+.bodyTypes a > div { width: 100px; height: clamp(32px, 4.5svh, 48px); margin-bottom: 6px; }
 .bodyTypes button { background: #2b3037; color: white; border-color: #ffffff30; }
 .modalContent .selectField { color: var(--color-text-and-icon-default); background: var(--color-surface-default); border-color: var(--color-stroke-default); }
 .modalContent .selectField option { color: #333; background: white; }
@@ -83,6 +84,8 @@
   max-width: 600px;
   border-radius: var(--border-radius-m);
   padding: 32px;
+  max-height: calc(100svh - 32px);
+  overflow-y: auto;
   position: relative;
   box-shadow: var(--scr-elevation-medium);
   animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -135,34 +138,56 @@
 }
 
 
-@media (min-width: 1600px) {
-  .searchSection { padding-top: 80px; }
+/* Fit the full hero into ordinary desktop/laptop viewports. Shorter
+   windows reflow instead of clipping controls or reducing text indefinitely. */
+.bodyTypes > div { padding: clamp(8px, 1.2svh, 16px) 0 0; }
+.bodyTypes h2 { margin-bottom: clamp(8px, 1.4svh, 14px); }
+@media (min-width: 1001px) and (max-height: 800px) {
+  .heroInner { max-width: 1320px; }
+  .searchSection { padding-block: 12px; }
+  .heroTitle { line-height: 1.07; margin-top: 0; margin-bottom: 12px; }
+  .heroDescription { font-size: 12px; line-height: 1.5; }
+  .heroBenefits { margin: 12px 0 16px; }
+  .bodyTypes { margin-top: 12px; }
+  .bodyTypes > div { padding-top: 0; }
+  .bodyTypes a { padding-block: 8px; }
+  .bodyTypes h2 { margin-bottom: 8px; }
+  .searchTab svg { width: 20px; height: 20px; }
+  .searchTabs { padding-top: 12px; }
+  .searchBody { padding-top: 12px; padding-bottom: 12px; }
+  .bodyTypes a > div { height: 30px; margin-bottom: 3px; }
+  .bodyTypes a img { max-height: 30px; }
 }
 @media (max-width: 1000px) {
-  .searchSection { padding: 48px 24px 28px; }
-  .searchSection::before { background-position: 60% center; }
+  .searchSection { padding: 32px 24px 24px; }
+  .searchSection::before { background-position: 70% center; }
   .searchSection::after { background: linear-gradient(0deg, #101317 0%, transparent 50%), linear-gradient(90deg, #101317 0%, #101317db 35%, #10131755 100%); }
-  .heroTitle { font-size: 46px; }
+  .heroTitle { font-size: clamp(32px, 4.8vw, 46px); }
 }
 @media (max-width: 600px) {
-  .searchSection { padding: 32px 18px 20px; }
+  .searchSection { padding: 24px 18px 20px; min-height: auto; }
   .searchSection::before { background-size: auto 420px; background-position: 65% top; opacity: .6; }
   .searchSection::after { background: linear-gradient(0deg, #101317 50%, #10131720 100%); }
   .heroCopy { padding-top: 10px; }
-  .heroTitle { font-size: clamp(32px, 8.5vw, 46px); margin: 20px 0 16px; }
-  .heroDescription { font-size: 13px; max-width: 90%; }
-  .heroBenefits { gap: 12px; margin: 20px 0 24px; }
+  .heroTitle { font-size: clamp(28px, 8vw, 42px); margin: 16px 0 14px; overflow-wrap: anywhere; }
+  .heroDescription { font-size: 13px; max-width: 100%; }
+  .heroBenefits { gap: 10px 12px; margin: 16px 0 20px; }
   .heroBenefits li { font-size: 10px; }
-  .eyebrow { font-size: 9px; }
   .searchBox { border-radius: 14px; }
-  .searchTabs { padding: 18px 16px 0; }
+  .searchTabs { padding: 16px 16px 0; }
   .searchTab { font-size: 11px; }
-  .searchBody { padding: 18px 16px; }
-  .searchRow { gap: 10px; }
-  .selectField { font-size: 11px; padding-left: 9px; }
+  .searchBody { padding: 16px; }
+  .searchRow { gap: 10px; margin-bottom: 12px; }
+  .selectField { font-size: 12px; height: 44px; padding-left: 9px; }
+  .searchButtonFull { height: 48px; }
   .bodyTypes { margin-top: 20px; }
   .bodyTypes a { flex: 0 0 108px; padding: 14px 7px; }
-  .bodyTypes a > div { width: 90px; }
+  .bodyTypes a > div { width: 90px; height: 40px; }
   .bodyTypes a img { max-width: 82px; }
   .modalContent { padding: 24px 18px; }
+}
+@media (max-width: 350px) {
+  .searchSection { padding-inline: 12px; }
+  .searchBody { padding-inline: 12px; }
+  .searchTab { font-size: 10px; }
 }

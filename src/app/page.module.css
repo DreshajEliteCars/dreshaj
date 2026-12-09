@@ -1,3 +1,10 @@
+/* Viewport-based hero sizing must not inherit the legacy desktop zoom. */
+:global(body):has(.landingPage) {
+  zoom: 1;
+}
+
+.landingPage { min-width: 0; }
+
 /* ========================= */
 /* MAIN STRUCTURAL WRAPPERS   */
 /* ========================= */
