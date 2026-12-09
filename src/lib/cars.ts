@@ -97,7 +97,7 @@ export const emptyFilters = (): CarFilters => ({
   mileageFrom: null,
   mileageTo: null,
   transmission: "",
-  sort: "best",
+  sort: "price_asc",
   page: 1,
   pageSize: DEFAULT_PAGE_SIZE,
 });
@@ -135,7 +135,7 @@ export function filtersToSearchParams(f: CarFilters): URLSearchParams {
   if (f.mileageFrom != null) params.set("mileageFrom", String(f.mileageFrom));
   if (f.mileageTo != null) params.set("mileageTo", String(f.mileageTo));
   if (f.transmission) params.set("transmission", f.transmission);
-  if (f.sort && f.sort !== "best") params.set("sort", f.sort);
+  if (f.sort && f.sort !== "price_asc") params.set("sort", f.sort);
   if (f.page > 1) params.set("page", String(f.page));
   return params;
 }
@@ -165,7 +165,7 @@ export function filtersFromSearchParams(params: SearchParamsLike): CarFilters {
     transmission: get("transmission") ?? "",
     sort: sortRaw && (SORT_VALUES as string[]).includes(sortRaw)
       ? (sortRaw as SortOption)
-      : "best",
+      : "price_asc",
     page: Math.max(1, toPositiveInt(get("page")) ?? 1),
   };
 }

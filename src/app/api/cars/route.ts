@@ -76,7 +76,7 @@ export async function GET(req: Request): Promise<Response> {
   if (regTo) q = q.lte("registration_year", Number(regTo));
 
   // --- Sort ---
-  const sort = searchParams.get("sort") ?? "best";
+  const sort = searchParams.get("sort") ?? "price_asc";
   switch (sort) {
     case "price_asc":
       q = q.order("price_eur", { ascending: true, nullsFirst: false });
@@ -92,10 +92,13 @@ export async function GET(req: Request): Promise<Response> {
     case "mileage_asc":
       q = q.order("mileage_km", { ascending: true, nullsFirst: false });
       break;
-    default:
+    case "best":
       q = q
         .order("photo_count", { ascending: false })
         .order("created_at", { ascending: false });
+      break;
+    default:
+      q = q.order("price_eur", { ascending: true, nullsFirst: false });
       break;
   }
 
