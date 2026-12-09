@@ -158,3 +158,34 @@
   .ultraCard { padding: 24px; }
   .table tbody th, .table td { padding: 14px; font-size: 13px; }
 }
+
+/* A compact comparison that fits a normal laptop viewport without
+   hiding coverage details. Small screens retain natural page scrolling. */
+@media (min-width: 1000px) {
+  .pageWrapper { max-width: 1380px; padding: 12px 28px 20px; }
+  .backLink { font-size: 12px; padding: 4px 0; margin-bottom: 8px; }
+  .pageTitle { font-size: clamp(23px, 2.2vw, 30px); margin-bottom: 6px; }
+  .pageSubtitle { max-width: none; font-size: 12px; line-height: 1.5; margin-bottom: 14px; }
+  .sectionTitle { font-size: 16px; margin-bottom: 10px; scroll-margin-top: 80px; }
+  .comparisonTable th:first-child { width: 47%; }
+  .table thead th { font-size: 11px; padding: 10px 14px; }
+  .table tbody th, .table td { padding: clamp(4px, .7svh, 8px) 14px; font-size: 12px; line-height: 1.35; }
+  .popular { display: inline-block; margin: 0 6px 0 0; padding: 3px 5px; font-size: 8px; }
+  .covered, .notCovered { font-size: 15px; line-height: 1; }
+  .footnote { font-size: 10px; line-height: 1.5; margin-top: 10px; }
+  .pricingSection { margin-top: 14px; scroll-margin-top: 80px; }
+  .ultraCard { display: grid; grid-template-columns: 1fr 1.8fr auto; align-items: center; column-gap: 24px; padding: 14px 20px; border-radius: 10px; }
+  .ultraLabel { grid-column: 1; grid-row: 1; font-size: 9px; }
+  .ultraCard h3 { grid-column: 1; grid-row: 2; font-size: 15px; margin: 5px 0 0; }
+  .ultraCard p { grid-column: 2; grid-row: 1 / span 2; font-size: 11px; line-height: 1.5; }
+  .contactButton { grid-column: 3; grid-row: 1 / span 2; font-size: 12px; padding: 11px 16px; margin: 0; }
+}
+@media (min-width: 1000px) and (max-height: 780px) {
+  .pageWrapper { padding-block: 8px 12px; }
+  .pageTitle { font-size: 23px; }
+  .pageSubtitle { font-size: 11px; margin-bottom: 10px; }
+  .table tbody th, .table td { font-size: 11px; padding: 3px 8px; }
+  .table thead th { padding-block: 8px; }
+  .pricingSection { margin-top: 10px; }
+  .ultraCard { padding-block: 10px; }
+}

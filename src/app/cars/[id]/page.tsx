@@ -287,7 +287,7 @@ function CarDetailInner({ id }: { id: string }) {
         </span>
       </div>
 
-      <WarrantyPlans vehicleValue={applyShipPrice(car.price_eur, shipPrice)} carId={id} />
+      <WarrantyPlans carId={id} />
 
       <div className={styles.ctaRow}>
         <a
