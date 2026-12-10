@@ -667,3 +667,34 @@
 .horizontalCard:hover { border-color: #536071; box-shadow: 0 12px 28px #0003; }
 .sortWrapper select { background: #1b2026; border: 1px solid var(--color-border); border-radius: 8px; padding: 8px 10px; }
 .modalContent { max-height: calc(100svh - 32px); overflow-y: auto; }
+
+/* Keep phone results compact without CSS zoom or oversized tablet spacing. */
+@media (max-width: 600px) {
+  .carsLayout { margin: 20px auto; padding: 0 14px; gap: 20px; }
+  .mainContent { width: 100%; }
+  .filterHeader { padding: 16px; }
+  .filterTitle { font-size: 16px; }
+  .accordionItem { padding: 14px 16px; font-size: 14px; }
+  .accordionItem.active { padding-left: 13px; }
+  .accordionIconTitle { gap: 10px; }
+  .resultsHeader { align-items: center; gap: 12px; }
+  .resultsCount { font-size: 16px; }
+  .sortWrapper { font-size: 12px; flex-shrink: 0; }
+  .sortWrapper select { max-width: 160px; padding: 7px; font-size: 12px; }
+  .searchChips { padding: 10px; margin-bottom: 16px; gap: 6px; }
+  .chip { padding: 6px 10px; font-size: 12px; }
+  .horizontalCard { min-height: 0; margin-bottom: 16px; border-radius: 10px; }
+  .cardImageArea { height: clamp(160px, 50vw, 210px); }
+  .cardBody { padding: 16px; }
+  .cardTitle { font-size: 20px; }
+  .cardSubtitle { font-size: 13px; margin-top: 4px; }
+  .cardPrice { font-size: 24px; }
+  .priceWrapper { margin-top: 12px; }
+  .priceContainer { gap: 6px; }
+  .durresBadge { font-size: 10px; padding: 4px 0; }
+  .traitsContainer { margin-top: 12px; gap: 6px; }
+  .traitBadge { padding: 6px 8px; font-size: 11px; gap: 5px; }
+  .photoCount { padding: 4px 8px; font-size: 11px; bottom: 8px; left: 8px; }
+  .favButton { width: 36px; height: 36px; }
+  .sellerRow { padding-top: 16px; gap: 12px; }
+}
